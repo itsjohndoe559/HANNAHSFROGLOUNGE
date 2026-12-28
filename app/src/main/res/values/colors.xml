@@ -5,7 +5,14 @@
     <color name="cream">#F3EFE0</color>
     <color name="sage">#A9C1A5</color>
     <color name="gold">#C9A24B</color>
+    <color name="gold_dim">#55C9A24B</color>
     <color name="frog">#7FC46B</color>
-    <color name="tile">#1A3B2A</color>
+    <color name="tile">#141E18</color>
     <color name="tile_focus">#2A5E3E</color>
+    <color name="card">#AE102C1E</color>
+    <color name="card_border">#47C9A24B</color>
+    <color name="card_accent">#BC163424</color>
+    <color name="panel">#8C0A1E14</color>
+    <color name="heart">#E0566B</color>
+    <color name="greensoft">#8FD17C</color>
 </resources>

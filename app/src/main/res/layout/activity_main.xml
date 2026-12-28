@@ -1,43 +1,285 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/jungle"
-    android:padding="36dp">
+    android:background="@color/jungle">
 
-    <TextView
-        android:id="@+id/clock"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textColor="@color/cream"
-        android:textSize="52sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:id="@+id/dateLine"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textColor="@color/sage"
-        android:textSize="16sp"
-        android:layout_marginTop="2dp" />
-
-    <TextView
-        android:id="@+id/greeting"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textColor="@color/cream"
-        android:textSize="34sp"
-        android:textStyle="bold"
-        android:layout_marginTop="14dp" />
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/appGrid"
+    <!-- ===================== CONTENT ===================== -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:layout_marginTop="26dp"
-        android:clipToPadding="false"
-        android:paddingBottom="12dp" />
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="26dp">
 
-</LinearLayout>
+        <!-- MAIN ROW -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <!-- LEFT COLUMN -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.35"
+                android:layout_marginEnd="16dp"
+                android:orientation="vertical">
+
+                <!-- clock / weather -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/card_bg"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="18dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView android:id="@+id/clock"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textColor="@color/cream" android:textSize="40sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/dateLine"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textColor="@color/sage" android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:gravity="end">
+                        <ImageView android:id="@+id/weatherIcon"
+                            android:layout_width="38dp" android:layout_height="38dp"
+                            android:src="@drawable/ic_moon" android:contentDescription="@string/app_name" />
+                        <TextView android:id="@+id/weatherTemp"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textColor="@color/cream" android:textSize="20sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/weatherCond"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textColor="@color/sage" android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- greeting -->
+                <LinearLayout
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="bottom"
+                    android:layout_marginTop="12dp" android:layout_marginStart="4dp">
+                    <TextView android:id="@+id/greeting"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:textColor="@color/cream" android:textSize="30sp" android:textStyle="bold" />
+                    <ImageView
+                        android:layout_width="26dp" android:layout_height="26dp"
+                        android:layout_marginStart="8dp" android:layout_marginBottom="4dp"
+                        android:src="@drawable/ic_heart" android:contentDescription="@string/app_name" />
+                </LinearLayout>
+
+                <!-- spotify (placeholder for now) -->
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="0dp"
+                    android:layout_weight="1" android:layout_marginTop="12dp"
+                    android:background="@drawable/card_bg" android:orientation="vertical"
+                    android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="NOW PLAYING" android:textColor="@color/frog"
+                        android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.15" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:layout_marginTop="12dp">
+                        <View android:layout_width="56dp" android:layout_height="56dp"
+                            android:background="@drawable/panel_bg" />
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical"
+                            android:layout_marginStart="12dp">
+                            <TextView android:id="@+id/nowTitle"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Leave The Door Open" android:textColor="@color/cream"
+                                android:textSize="18sp" android:textStyle="bold" />
+                            <TextView android:id="@+id/nowArtist"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Bruno Mars" android:textColor="@color/sage" android:textSize="13sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp" android:text="Spotify connects in the next update"
+                        android:textColor="@color/sage" android:textSize="12sp" android:textStyle="italic" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- RIGHT AREA -->
+            <LinearLayout
+                android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="2" android:orientation="vertical">
+
+                <!-- TOP ROW: calendar + tracker -->
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="0dp"
+                    android:layout_weight="1" android:orientation="horizontal">
+
+                    <!-- calendar -->
+                    <LinearLayout
+                        android:layout_width="0dp" android:layout_height="match_parent"
+                        android:layout_weight="1.4" android:layout_marginEnd="14dp"
+                        android:background="@drawable/card_bg" android:orientation="vertical"
+                        android:padding="16dp">
+                        <TextView android:id="@+id/monthLabel"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textColor="@color/cream" android:textSize="17sp" android:textStyle="bold" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+                            android:layout_weight="1" android:orientation="horizontal"
+                            android:layout_marginTop="8dp">
+                            <LinearLayout android:id="@+id/calendarContainer"
+                                android:layout_width="0dp" android:layout_height="match_parent"
+                                android:layout_weight="1.7" android:orientation="vertical" />
+                            <LinearLayout
+                                android:layout_width="0dp" android:layout_height="match_parent"
+                                android:layout_weight="1" android:layout_marginStart="14dp"
+                                android:background="@drawable/panel_bg" android:orientation="vertical"
+                                android:padding="12dp">
+                                <TextView android:id="@+id/todayWd"
+                                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:textColor="@color/gold" android:textSize="14sp" android:textStyle="bold" />
+                                <TextView android:id="@+id/todayNum"
+                                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:textColor="@color/cream" android:textSize="36sp" android:textStyle="bold" />
+                                <LinearLayout android:id="@+id/agendaContainer"
+                                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                                    android:orientation="vertical" android:layout_marginTop="8dp" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- date tracker -->
+                    <LinearLayout
+                        android:layout_width="0dp" android:layout_height="match_parent"
+                        android:layout_weight="1" android:background="@drawable/card_bg_accent"
+                        android:orientation="vertical" android:gravity="center_horizontal"
+                        android:padding="14dp">
+                        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp"
+                            android:layout_weight="1" android:background="@drawable/panel_bg">
+                            <TextView android:id="@+id/coupleNames"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:layout_gravity="center" android:text="Dominic + Hannah"
+                                android:textColor="@color/cream" android:textSize="16sp" android:textStyle="bold" />
+                        </FrameLayout>
+                        <TextView android:id="@+id/togetherAmount"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp" android:textColor="@color/cream"
+                            android:textSize="20sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/daysTogether"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textColor="@color/sage" android:textSize="12sp" android:textStyle="italic" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp" android:text="BIRTHDAYS"
+                            android:textColor="@color/gold" android:textSize="11sp"
+                            android:textStyle="bold" android:letterSpacing="0.2" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="horizontal" android:layout_marginTop="6dp">
+                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                                android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:text="Dominic" android:textColor="@color/cream"
+                                    android:textSize="13sp" android:textStyle="bold" />
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:text="Dec 17" android:textColor="@color/sage" android:textSize="11sp" />
+                                <TextView android:id="@+id/hbDom"
+                                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:textColor="@color/greensoft" android:textSize="13sp" android:textStyle="bold" />
+                            </LinearLayout>
+                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                                android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:text="Hannah" android:textColor="@color/cream"
+                                    android:textSize="13sp" android:textStyle="bold" />
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:text="Jul 6" android:textColor="@color/sage" android:textSize="11sp" />
+                                <TextView android:id="@+id/hbHannah"
+                                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                    android:textColor="@color/greensoft" android:textSize="13sp" android:textStyle="bold" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- BOTTOM ROW: photos + apps -->
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="0dp"
+                    android:layout_weight="1" android:orientation="horizontal"
+                    android:layout_marginTop="14dp">
+
+                    <FrameLayout
+                        android:layout_width="0dp" android:layout_height="match_parent"
+                        android:layout_weight="1" android:layout_marginEnd="14dp"
+                        android:background="@drawable/panel_bg">
+                        <TextView
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_gravity="bottom|end" android:layout_margin="16dp"
+                            android:text="Hannah\u2019s Photos" android:textColor="@color/cream"
+                            android:textSize="18sp" android:textStyle="bold" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp" android:layout_height="match_parent"
+                        android:layout_weight="1.5" android:background="@drawable/card_bg"
+                        android:orientation="vertical" android:padding="14dp">
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/appGrid"
+                            android:layout_width="match_parent" android:layout_height="match_parent"
+                            android:clipToPadding="false" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- FOOTER -->
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@drawable/card_bg" android:orientation="horizontal"
+            android:gravity="center_vertical" android:padding="12dp"
+            android:layout_marginTop="14dp">
+            <TextView android:id="@+id/btnSettings"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:background="@drawable/pill_bg" android:focusable="true"
+                android:text="Settings" android:textColor="@color/cream" android:textSize="14sp"
+                android:paddingHorizontal="18dp" android:paddingVertical="9dp" />
+            <TextView android:id="@+id/btnRoku"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="12dp" android:background="@drawable/pill_bg" android:focusable="true"
+                android:text="Back To Roku" android:textColor="@color/cream" android:textSize="14sp"
+                android:paddingHorizontal="18dp" android:paddingVertical="9dp" />
+            <TextView android:id="@+id/dailyNote"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginStart="16dp" android:gravity="center"
+                android:textColor="@color/gold" android:textSize="14sp" android:textStyle="italic"
+                android:maxLines="1" android:ellipsize="end" />
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginStart="16dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:background="@drawable/pill_bg" android:focusable="true"
+                    android:text="HOME" android:textColor="@color/jungle" android:textSize="13sp" android:textStyle="bold"
+                    android:paddingHorizontal="16dp" android:paddingVertical="8dp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp" android:background="@drawable/pill_bg" android:focusable="true"
+                    android:text="HDMI 1" android:textColor="@color/cream" android:textSize="13sp"
+                    android:paddingHorizontal="16dp" android:paddingVertical="8dp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp" android:background="@drawable/pill_bg" android:focusable="true"
+                    android:text="HDMI 2" android:textColor="@color/cream" android:textSize="13sp"
+                    android:paddingHorizontal="16dp" android:paddingVertical="8dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ===================== AMBIENT OVERLAY (never affects layout) ===================== -->
+    <com.froglounge.AmbientView
+        android:id="@+id/ambient"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="false"
+        android:focusable="false" />
+
+</FrameLayout>
