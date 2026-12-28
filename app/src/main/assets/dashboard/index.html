@@ -37,7 +37,6 @@ a{color:inherit;text-decoration:none}
 .plank{background-color:#5E3F25;background-image:repeating-linear-gradient(88deg,rgba(0,0,0,.14) 0 2px,rgba(255,230,180,.05) 2px 9px,rgba(0,0,0,.09) 9px 13px);border-radius:7px 10px 9px 8px;border:2px solid #7A5733;box-shadow:inset 0 1px 0 rgba(255,228,175,.22),inset 0 -3px 8px rgba(0,0,0,.45),0 5px 12px rgba(0,0,0,.5)}
 @media(prefers-reduced-motion:no-preference){
 .sway{animation:sway 8s ease-in-out infinite alternate;transform-origin:50% 90%}
-.cham{animation:hue 22s ease-in-out infinite alternate}
 .fly{animation:flick 3.2s ease-in-out infinite,floaty 6s ease-in-out infinite alternate}
 .drop{top:-40px;animation:fall linear infinite}
 .mote{animation:floaty 7s ease-in-out infinite alternate}
@@ -132,8 +131,8 @@ a{color:inherit;text-decoration:none}
           <div style="display:flex;gap:13px;align-items:center">
             <div id="nowArt" style="width:62px;height:62px;border-radius:13px;background:#B48A2E;border:1px solid rgba(201,162,75,.3);display:grid;place-items:center;flex:none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg></div>
             <div style="min-width:0;flex:1">
-              <div id="nowTitle" style="font:800 19px Nunito;color:#F6F2E4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Leave The Door Open</div>
-              <div id="nowArtist" style="font-size:13px;color:#A9C1A5;margin-top:2px">Bruno Mars</div>
+              <div id="nowTitle" style="font:800 19px Nunito;color:#F6F2E4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Not Connected</div>
+              <div id="nowArtist" style="font-size:13px;color:#A9C1A5;margin-top:2px">Tap Connect to link Spotify</div>
             </div>
             <div style="display:flex;align-items:center;gap:10px;flex:none">
               <button id="spPrev" class="ic" aria-label="Previous Track" style="width:40px;height:40px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 6h2v12H8zM20 6v12l-9-6z"></path></svg></button>
@@ -145,10 +144,10 @@ a{color:inherit;text-decoration:none}
           <div id="playlists" style="display:flex;gap:9px"></div>
           <div id="songs" style="flex:1;overflow:hidden;display:flex;flex-direction:column;gap:2px;border-top:1px solid rgba(201,162,75,.16);padding-top:6px;min-height:0"></div>
           <div style="display:flex;align-items:center;gap:13px;border-top:1px solid rgba(201,162,75,.16);padding-top:9px;flex:none">
-            <button class="ic" aria-label="Shuffle" style="width:34px;height:34px;border:0;background:transparent;color:#7FC46B"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20 21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg></button>
+            <button id="spShuffle" class="ic" aria-label="Shuffle" style="width:34px;height:34px;border:0;background:transparent;color:#7FC46B"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20 21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg></button>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9C1A5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg>
-            <div style="flex:1;height:5px;border-radius:3px;background:rgba(243,239,224,.18);position:relative"><div style="width:68%;height:5px;border-radius:3px;background:#7FC46B"></div><div style="position:absolute;left:68%;top:50%;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:999px;background:#F3EFE0"></div></div>
-            <button class="ic" aria-label="Queue" style="width:34px;height:34px;border:0;background:transparent;color:#A9C1A5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h12M3 12h12M3 18h8"></path><path d="M17 14l4 4-4 4"></path></svg></button>
+            <div id="spVol" style="flex:1;height:5px;border-radius:3px;background:rgba(243,239,224,.18);position:relative;cursor:pointer" tabindex="0"><div id="spVolFill" style="width:68%;height:5px;border-radius:3px;background:#7FC46B"></div><div id="spVolKnob" style="position:absolute;left:68%;top:50%;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:999px;background:#F3EFE0"></div></div>
+            <button id="spQueue" class="ic" aria-label="Queue" style="width:34px;height:34px;border:0;background:transparent;color:#A9C1A5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h12M3 12h12M3 18h8"></path><path d="M17 14l4 4-4 4"></path></svg></button>
           </div>
         </div>
       </div>
@@ -329,7 +328,7 @@ var APPS=[
  ['Disney+','logos/disney.png',['com.disney.disneyplus']],
  ['YouTube','logos/youtube.png',['com.google.android.youtube.tv','com.google.android.youtube.tvkids']],
  ['Hulu','logos/hulu.png',['com.hulu.plus','com.hulu.livingroomplus']],
- ['Max','logos/max.png',['com.wbd.stream','com.hbo.hbonow']],
+ ['HBO Max','logos/max.png',['com.wbd.stream','com.hbo.hbonow']],
  ['Peacock','logos/peacock.png',['com.peacocktv.peacockandroid']],
  ['Prime Video','logos/prime.png',['com.amazon.amazonvideo.livingroom','com.amazon.avod']],
  ['Apple TV+','logos/appletv.png',['com.apple.atve.androidtv.appletv']],
@@ -472,18 +471,25 @@ function spotifyLoad(){
 function spSetPlaylists(items){ var g=$('playlists'); g.innerHTML=''; var tiles=['#5B3A8C','#2C6E7A','#3E6E3A']; items.slice(0,3).forEach(function(p,i){ if(!p)return; var b=el('button',{'class':'pl','aria-label':'Play '+p.name},'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F3EFE0" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10M18 17l3-2v6"></path></svg><span style="font:700 12px \'Hanken Grotesk\';color:#F3EFE0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+spEsc(p.name)+'</span>'); b.style.background=tiles[i%3]; b.onclick=function(){ spPlay({context_uri:p.uri}); }; g.appendChild(b); }); }
 function spSetSongs(tracks){ var g=$('songs'); g.innerHTML=''; tracks.slice(0,5).forEach(function(t){ if(!t)return; var art=(t.album&&t.album.images&&t.album.images.length)?t.album.images[t.album.images.length-1].url:''; var ah=art?'<span style="width:34px;height:34px;border-radius:8px;flex:none;background:center/cover url('+art+')"></span>':'<span style="width:34px;height:34px;border-radius:8px;background:#2a4030;flex:none"></span>'; var ar=(t.artists&&t.artists.length)?t.artists[0].name:''; var b=el('button',{'class':'song','aria-label':'Play '+t.name}, ah+'<span style="flex:1;min-width:0"><span style="display:block;font:700 14px \'Hanken Grotesk\';color:#F0ECDC;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+spEsc(t.name)+'</span><span style="display:block;font-size:12px;color:#A9C1A5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+spEsc(ar)+'</span></span><span style="font-size:12px;color:#8FA891;flex:none">'+spFmt(t.duration_ms)+'</span>'); b.onclick=function(){ spPlay({uris:[t.uri]}); }; g.appendChild(b); }); }
 function spNow(){ if(!SP)return; spApi('/me/player/currently-playing').then(function(r){ sp401(r); if(r.status===204)return null; return r.ok?r.json():null; }).then(function(d){ if(d&&d.item){ $('nowTitle').textContent=d.item.name; $('nowArtist').textContent=(d.item.artists||[]).map(function(a){return a.name;}).join(', '); var imgs=d.item.album&&d.item.album.images; var img=imgs&&(imgs[1]||imgs[0]); if(img){ var a=$('nowArt'); a.innerHTML=''; a.style.background='center/cover url('+img.url+')'; } state.play=!!d.is_playing; updatePlay(); } }).catch(function(){}); }
-function spEnsureDevice(cb){ spApi('/me/player/devices').then(function(r){return r.ok?r.json():null;}).then(function(d){ if(!d||!d.devices||!d.devices.length){ toast('Open the Spotify app on the TV first'); return; } var act=d.devices.filter(function(x){return x.is_active;}); if(act.length&&!act[0].is_restricted){ cb(); return; } var free=d.devices.filter(function(x){return !x.is_restricted;}); var target=free[0]||d.devices[0]; spApi('/me/player','PUT',{device_ids:[target.id],play:false}).then(function(){ setTimeout(cb,800); }); }).catch(function(){ cb(); }); }
-function spPlay(body){ spEnsureDevice(function(){ spApi('/me/player/play','PUT',body).then(function(r){ sp401(r); state.play=true; updatePlay(); }).catch(function(){}); }); }
-function spToggle(){ if(state.play){ spApi('/me/player/pause','PUT').then(sp401); state.play=false; } else { spApi('/me/player/play','PUT').then(sp401); state.play=true; } updatePlay(); }
+function spCmd(method,path,body,retried){ spApi(path,method,body).then(function(r){ sp401(r); if((r.status===404||r.status===403)&&!retried){ spApi('/me/player/devices').then(function(x){return x.ok?x.json():null;}).then(function(d){ if(d&&d.devices&&d.devices.length){ spApi('/me/player','PUT',{device_ids:[d.devices[0].id],play:true}).then(function(){ setTimeout(function(){ spCmd(method,path,body,true); },900); }); } else { toast('Open the Spotify app on the TV'); } }); } else if(!r.ok&&r.status!==204){ toast('Spotify '+r.status); } setTimeout(spNow,700); }).catch(function(){}); }
+function spPlay(body){ state.play=true; updatePlay(); spCmd('PUT','/me/player/play',body); }
+function spToggle(){ if(state.play){ state.play=false; updatePlay(); spCmd('PUT','/me/player/pause'); } else { state.play=true; updatePlay(); spCmd('PUT','/me/player/play'); } }
+var spShuf=false;
+function spShuffle(){ spShuf=!spShuf; spCmd('PUT','/me/player/shuffle?state='+spShuf); toast(spShuf?'Shuffle On':'Shuffle Off'); }
+function spSetVolume(pct){ pct=Math.max(0,Math.min(100,Math.round(pct))); var f=$('spVolFill'); if(f)f.style.width=pct+'%'; var k=$('spVolKnob'); if(k)k.style.left=pct+'%'; spCmd('PUT','/me/player/volume?volume_percent='+pct); }
+function spShowQueue(){ spApi('/me/player/queue').then(function(r){return r.ok?r.json():null;}).then(function(d){ if(d&&d.queue&&d.queue.length){ spSetSongs(d.queue.slice(0,5)); toast('Up Next'); } else { toast('Nothing queued'); } }).catch(function(){}); }
 
 // ---- wire ----
 function boot(){
- buildPlaylists();buildSongs();buildApps();buildInputs();buildScenes();buildAmbient();updatePlay();
- $('playBtn').onclick=function(){ if(SP){spToggle();} else {state.play=!state.play;updatePlay();} };
+ buildApps();buildInputs();buildScenes();buildAmbient();updatePlay();
+ $('playBtn').onclick=function(){ if(SP)spToggle(); else toast('Tap Connect first'); };
  $('spConnect').onclick=function(){ if(B&&B.connectSpotify){try{B.connectSpotify();}catch(e){}} else toast('Connect Spotify from the TV'); };
  var sprev=$('spPrev'), snext=$('spNext');
- if(sprev)sprev.onclick=function(){ if(SP){spEnsureDevice(function(){spApi('/me/player/previous','POST').then(function(r){sp401(r);if(!r.ok)toast('Prev error '+r.status);});setTimeout(spNow,900);});} };
- if(snext)snext.onclick=function(){ if(SP){spEnsureDevice(function(){spApi('/me/player/next','POST').then(function(r){sp401(r);if(!r.ok)toast('Next error '+r.status);});setTimeout(spNow,900);});} };
+ if(sprev)sprev.onclick=function(){ if(SP)spCmd('POST','/me/player/previous'); };
+ if(snext)snext.onclick=function(){ if(SP)spCmd('POST','/me/player/next'); };
+ var sshuf=$('spShuffle'); if(sshuf)sshuf.onclick=function(){ if(SP)spShuffle(); };
+ var squeue=$('spQueue'); if(squeue)squeue.onclick=function(){ if(SP)spShowQueue(); };
+ var svol=$('spVol'); if(svol)svol.onclick=function(ev){ if(!SP)return; var r=svol.getBoundingClientRect(); spSetVolume((ev.clientX-r.left)/r.width*100); };
  $('btnSettings').onclick=openSettings;
  $('btnCloseSettings').onclick=closeSettings;
  $('btnDone').onclick=closeSettings;
