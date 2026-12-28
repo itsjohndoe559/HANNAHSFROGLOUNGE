@@ -13,6 +13,12 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "0.1.0"
+        // iCloud Shared Album token comes from a CI secret, never committed.
+        buildConfigField(
+            "String",
+            "ICLOUD_TOKEN",
+            "\"${System.getenv("ICLOUD_ALBUM_TOKEN") ?: ""}\""
+        )
     }
 
     buildTypes {
@@ -34,6 +40,7 @@ android {
     }
     buildFeatures {
         viewBinding = false
+        buildConfig = true
     }
 }
 

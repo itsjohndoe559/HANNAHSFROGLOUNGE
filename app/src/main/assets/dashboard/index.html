@@ -17,7 +17,7 @@ html,body{margin:0;height:100%;background:#06130d;overflow:hidden;-webkit-user-s
 body{position:relative}
 a{color:inherit;text-decoration:none}
 #stage{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform-origin:center center}
-.card{border-radius:22px;border:1px solid rgba(201,162,75,.26);background:rgba(16,44,30,.68);box-shadow:0 12px 34px rgba(0,0,0,.4);backdrop-filter:blur(3px)}
+.card{border-radius:22px;border:1px solid rgba(201,162,75,.26);background:rgba(15,40,27,.9);box-shadow:0 10px 26px rgba(0,0,0,.38)}
 .ap{border:1px solid rgba(255,255,255,.14);cursor:pointer;border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;min-width:0;min-height:0;overflow:hidden;transition:transform .15s ease,box-shadow .15s ease;background:rgba(255,255,255,.05)}
 .ap:hover,.ap:focus-visible{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.5);outline:2px solid #E3C878;outline-offset:2px}
 .chip{border:1px solid rgba(201,162,75,.4);cursor:pointer;border-radius:999px;padding:9px 18px;font:600 15px 'Hanken Grotesk',sans-serif}
@@ -33,7 +33,7 @@ a{color:inherit;text-decoration:none}
 .mote{position:absolute;width:4px;height:4px;border-radius:999px;background:rgba(206,232,184,.5);opacity:.4}
 .flash{position:absolute;inset:0;background:#E9F1FF;opacity:0}
 .bird{position:absolute;color:#1f3a2c}
-.eqb{width:4px;background:#7FC46B;border-radius:2px;height:7px}
+.eqb{width:4px;background:#7FC46B;border-radius:2px;height:20px;transform-origin:bottom;transform:scaleY(.35)}
 .plank{background-color:#5E3F25;background-image:repeating-linear-gradient(88deg,rgba(0,0,0,.14) 0 2px,rgba(255,230,180,.05) 2px 9px,rgba(0,0,0,.09) 9px 13px);border-radius:7px 10px 9px 8px;border:2px solid #7A5733;box-shadow:inset 0 1px 0 rgba(255,228,175,.22),inset 0 -3px 8px rgba(0,0,0,.45),0 5px 12px rgba(0,0,0,.5)}
 @media(prefers-reduced-motion:no-preference){
 .sway{animation:sway 8s ease-in-out infinite alternate;transform-origin:50% 90%}
@@ -55,8 +55,8 @@ a{color:inherit;text-decoration:none}
 @keyframes flash{0%,90%,100%{opacity:0}92%{opacity:.5}94%{opacity:.08}96%{opacity:.4}}
 @keyframes fly1{from{transform:translateX(-90px)}to{transform:translateX(1720px)}}
 @keyframes thump{0%,86%,100%{transform:translateY(0)}91%{transform:translateY(-4px)}}
-@keyframes eq{from{height:6px}to{height:20px}}
-.pet{position:absolute;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+@keyframes eq{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+.pet{position:absolute;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){
 .breathe{animation:breathe 3.6s ease-in-out infinite}
 .bob{animation:bob 4.6s ease-in-out infinite}
@@ -205,7 +205,7 @@ a{color:inherit;text-decoration:none}
         <!-- bottom row -->
         <div style="flex:1;display:flex;gap:14px;min-height:0">
           <div class="card" id="photoCard" style="flex:3;padding:0;overflow:hidden;position:relative;min-height:0;background:linear-gradient(150deg,#1d4430,#0e2619)">
-            <img src="photos/couple.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%">
+            <img id="hphoto" src="photos/couple.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%;transition:opacity .35s ease">
             <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.5));pointer-events:none"></div>
             <div style="position:absolute;right:16px;bottom:16px;font:800 22px Nunito;color:#F7F3E6;pointer-events:none;text-align:right">Hannah&rsquo;s Photos</div>
             <button class="ic" aria-label="Previous Photo" style="position:absolute;right:60px;top:14px;width:38px;height:38px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
@@ -378,14 +378,14 @@ function updatePlay(){$('playBtn').innerHTML=state.play?PLAY_SVG:PAUSE_SVG;}
 
 // ---- ambient particles ----
 function buildAmbient(){
- var fl=$('amFlies');for(var i=0;i<16;i++){fl.appendChild(el('span',{'class':'fly','style':'left:'+((i*53+7)%100)+'%;top:'+(((i*31+5)%68)+6)+'%;animation-delay:'+(((i*7)%40)/10)+'s'}));}
- var mo=$('amMotes');for(i=0;i<10;i++){mo.appendChild(el('span',{'class':'mote','style':'left:'+((i*47+9)%100)+'%;top:'+(((i*23+8)%78)+5)+'%;animation-delay:'+(((i*9)%50)/10)+'s'}));}
+ var fl=$('amFlies');for(var i=0;i<10;i++){fl.appendChild(el('span',{'class':'fly','style':'left:'+((i*53+7)%100)+'%;top:'+(((i*31+5)%68)+6)+'%;animation-delay:'+(((i*7)%40)/10)+'s'}));}
+ var mo=$('amMotes');for(i=0;i<6;i++){mo.appendChild(el('span',{'class':'mote','style':'left:'+((i*47+9)%100)+'%;top:'+(((i*23+8)%78)+5)+'%;animation-delay:'+(((i*9)%50)/10)+'s'}));}
 }
 function buildRain(scene){var r=$('amRain');r.innerHTML='';var storm=scene==='storm',driz=scene==='drizzle';var n=storm?22:(driz?13:0);
  for(var i=0;i<n;i++){r.appendChild(el('span',{'class':'drop','style':'left:'+((i*37+3)%100)+'%;opacity:'+(storm?.6:.33)+';animation-delay:'+(((i*13)%30)/10)+'s;animation-duration:'+(storm?(0.8+((i*5)%6)/10):(1.6+((i*5)%6)/10))+'s'}));}}
 
 // ---- main render ----
-var lastScene=null;
+var lastScene=null, lastDayKey='';
 function render(){
  var now=new Date(),h=now.getHours();
  var auto=h<6?'night':(h<11?'morning':(h<16?'day':(h<19?'dusk':'night')));
@@ -407,6 +407,9 @@ function render(){
  var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
  var mon=['January','February','March','April','May','June','July','August','September','October','November','December'];
  $('dateStr').textContent=days[now.getDay()]+', '+mon[now.getMonth()]+' '+now.getDate();
+ // the rest (note, counters, calendar) only changes daily -- skip the per-second rebuild
+ var dayKey=now.getFullYear()+'-'+now.getMonth()+'-'+now.getDate();
+ if(dayKey===lastDayKey)return; lastDayKey=dayKey;
  // daily note
  var start0=new Date(now.getFullYear(),0,0);var doy=Math.floor((now-start0)/86400000);
  $('dailyNote').textContent=NOTES[doy%NOTES.length];
@@ -436,13 +439,23 @@ function render(){
   '<span style="width:6px;height:6px;border-radius:999px;background:#8FD17C;flex:none"></span><span style="font:600 14px \'Hanken Grotesk\';color:#EFEADA">'+e[0]+'</span><span style="width:1px;height:13px;background:rgba(201,162,75,.5);flex:none"></span><span style="font:600 13px \'Hanken Grotesk\';color:#A9C1A5">'+e[1]+'</span>'));});
 }
 
+// ---- Hannah's Photos slideshow (filled by native FrogPhotos) ----
+var photoUrls=[], photoIx=0, photoTimer=null;
+window.FrogPhotos=function(urls){ if(!urls||!urls.length)return; photoUrls=urls; photoIx=0; showPhoto(0); startPhotos(); };
+function showPhoto(i){ var img=$('hphoto'); if(!img||!photoUrls.length)return; photoIx=(i+photoUrls.length)%photoUrls.length; img.style.opacity='0'; setTimeout(function(){ img.src=photoUrls[photoIx]; img.style.opacity='1'; },300); }
+function startPhotos(){ if(photoTimer)clearInterval(photoTimer); if(photoUrls.length<2)return; photoTimer=setInterval(function(){ showPhoto(photoIx+1); },5000); }
+
 // ---- wire ----
 function boot(){
  buildPlaylists();buildSongs();buildApps();buildInputs();buildScenes();buildAmbient();updatePlay();
  $('playBtn').onclick=function(){state.play=!state.play;updatePlay();};
- $('btnSettings').onclick=function(){$('settings').style.display='flex';};
- $('btnCloseSettings').onclick=$('btnDone').onclick=function(){$('settings').style.display='none';};
+ $('btnSettings').onclick=openSettings;
+ $('btnCloseSettings').onclick=closeSettings;
+ $('btnDone').onclick=closeSettings;
  $('btnRoku').onclick=function(){toast('Returning To Roku Home\u2026');if(B&&B.backToRoku){try{B.backToRoku();}catch(e){}}};
+ var pv=document.querySelector('[aria-label="Previous Photo"]'), nx=document.querySelector('[aria-label="Next Photo"]');
+ if(pv)pv.onclick=function(){showPhoto(photoIx-1);startPhotos();};
+ if(nx)nx.onclick=function(){showPhoto(photoIx+1);startPhotos();};
  setupDpad();
  // let native inject real installed apps / photos if available
  try{ if(B&&B.getApps){var real=JSON.parse(B.getApps());if(real&&real.length){/* future: merge real pkgs */}} }catch(e){}
@@ -450,7 +463,10 @@ function boot(){
 }
 
 // ---- D-pad / remote navigation ----
-function focusables(){return [].slice.call(document.querySelectorAll('button,[tabindex]')).filter(function(e){return e.offsetParent!==null&&!e.disabled;});}
+function focusables(){var r=($('settings').style.display!=='none')?$('settings'):document;return [].slice.call(r.querySelectorAll('button,[tabindex]')).filter(function(e){return e.offsetParent!==null&&!e.disabled;});}
+function openSettings(){$('settings').style.display='flex';setTimeout(function(){var f=$('sceneGrid').querySelector('button');if(f)f.focus();},60);}
+function closeSettings(){$('settings').style.display='none';var b=$('btnSettings');if(b)b.focus();}
+window.FrogBack=function(){ if($('settings').style.display!=='none'){closeSettings();return true;} return false; };
 function setupDpad(){
  document.addEventListener('keydown',function(ev){
   var k=ev.keyCode;

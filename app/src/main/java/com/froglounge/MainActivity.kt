@@ -13,6 +13,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import org.json.JSONArray
 import java.io.File
 import java.io.PrintWriter
 import java.io.StringWriter
@@ -56,11 +57,28 @@ class MainActivity : AppCompatActivity() {
             allowFileAccess = true
         }
         w.isFocusableInTouchMode = true
-        w.webViewClient = WebViewClient()
+        w.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView?, url: String?) {
+                loadPhotos()
+            }
+        }
         w.addJavascriptInterface(Bridge(), "FrogBridge")
         setContentView(w)
         w.loadUrl("file:///android_asset/dashboard/index.html")
         w.requestFocus()
+    }
+
+    private fun loadPhotos() {
+        val token = Config.ICLOUD_ALBUM_TOKEN
+        if (token.isBlank()) return
+        Thread {
+            val urls = PhotoFetcher.fetchUrls(token)
+            if (urls.isEmpty()) return@Thread
+            val arr = JSONArray(urls).toString()
+            runOnUiThread {
+                web?.evaluateJavascript("window.FrogPhotos && window.FrogPhotos($arr);", null)
+            }
+        }.start()
     }
 
     inner class Bridge {
@@ -146,6 +164,7 @@ class MainActivity : AppCompatActivity() {
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
-        // Home screen: stay put.
+        // Close Settings if it's open; otherwise do nothing (this is Home).
+        web?.evaluateJavascript("window.FrogBack && window.FrogBack();", null)
     }
 }
