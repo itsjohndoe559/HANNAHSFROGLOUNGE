@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="jungle">#0E2A1E</color>
+    <color name="jungle_dark">#0A1E28</color>
+    <color name="cream">#F3EFE0</color>
+    <color name="sage">#A9C1A5</color>
+    <color name="gold">#C9A24B</color>
+    <color name="frog">#7FC46B</color>
+    <color name="tile">#1A3B2A</color>
+    <color name="tile_focus">#2A5E3E</color>
+</resources>
