@@ -456,8 +456,8 @@ function sp401(r){ if(r&&r.status===401&&B&&B.spotifyRefresh){try{B.spotifyRefre
 function spEsc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 function spFmt(ms){ var s=Math.round((ms||0)/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2); }
 function spotifyLoad(){
-  spApi('/me/playlists?limit=3').then(function(r){sp401(r);return r.ok?r.json():null;}).then(function(d){ if(d&&d.items&&d.items.length)spSetPlaylists(d.items); }).catch(function(){});
-  spApi('/me/tracks?limit=5').then(function(r){return r.ok?r.json():null;}).then(function(d){ if(d&&d.items)spSetSongs(d.items.map(function(it){return it.track;})); }).catch(function(){});
+  spApi('/me/playlists?limit=3').then(function(r){sp401(r);if(!r.ok){toast('Playlists error '+r.status);return null;}return r.json();}).then(function(d){ if(d&&d.items)spSetPlaylists(d.items); }).catch(function(){toast('Playlists failed (network)');});
+  spApi('/me/tracks?limit=5').then(function(r){if(!r.ok){toast('Songs error '+r.status);return null;}return r.json();}).then(function(d){ if(d&&d.items)spSetSongs(d.items.map(function(it){return it.track;})); }).catch(function(){toast('Songs failed (network)');});
   spNow(); if(spTimer)clearInterval(spTimer); spTimer=setInterval(spNow,8000);
 }
 function spSetPlaylists(items){ var g=$('playlists'); g.innerHTML=''; items.slice(0,3).forEach(function(p){ var b=el('button',{'class':'pl','aria-label':'Play '+p.name},'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F3EFE0" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10M18 17l3-2v6"></path></svg><span style="font:700 12px \'Hanken Grotesk\';color:#F3EFE0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+spEsc(p.name)+'</span>'); b.onclick=function(){ spPlay({context_uri:p.uri}); }; g.appendChild(b); }); }
@@ -473,8 +473,8 @@ function boot(){
  $('playBtn').onclick=function(){ if(SP){spToggle();} else {state.play=!state.play;updatePlay();} };
  $('spConnect').onclick=function(){ if(B&&B.connectSpotify){try{B.connectSpotify();}catch(e){}} else toast('Connect Spotify from the TV'); };
  var sprev=$('spPrev'), snext=$('spNext');
- if(sprev)sprev.onclick=function(){ if(SP){spApi('/me/player/previous','POST').then(sp401);setTimeout(spNow,700);} };
- if(snext)snext.onclick=function(){ if(SP){spApi('/me/player/next','POST').then(sp401);setTimeout(spNow,700);} };
+ if(sprev)sprev.onclick=function(){ if(SP){spApi('/me/player/previous','POST').then(function(r){sp401(r);if(!r.ok)toast('Prev error '+r.status);});setTimeout(spNow,800);} };
+ if(snext)snext.onclick=function(){ if(SP){spApi('/me/player/next','POST').then(function(r){sp401(r);if(!r.ok)toast('Next error '+r.status);});setTimeout(spNow,800);} };
  $('btnSettings').onclick=openSettings;
  $('btnCloseSettings').onclick=closeSettings;
  $('btnDone').onclick=closeSettings;
