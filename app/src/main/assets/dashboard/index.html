@@ -124,7 +124,10 @@ a{color:inherit;text-decoration:none}
         <div class="card" style="padding:16px 18px;flex:1;display:flex;flex-direction:column;gap:11px;min-height:0">
           <div style="display:flex;align-items:center;justify-content:space-between">
             <div style="display:flex;align-items:flex-end;gap:3px;height:20px"><span class="eqb"></span><span class="eqb"></span><span class="eqb"></span><span class="eqb"></span></div>
-            <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:#A9C1A5"><span style="width:10px;height:10px;border-radius:999px;background:#1DB954;display:inline-block"></span>Spotify</div>
+            <div style="display:flex;align-items:center;gap:9px">
+              <button id="spConnect" class="chip" style="padding:5px 12px;font-size:12px" aria-label="Connect Spotify">Connect</button>
+              <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:#A9C1A5"><span style="width:10px;height:10px;border-radius:999px;background:#1DB954;display:inline-block"></span>Spotify</div>
+            </div>
           </div>
           <div style="display:flex;gap:13px;align-items:center">
             <div id="nowArt" style="width:62px;height:62px;border-radius:13px;background:#B48A2E;border:1px solid rgba(201,162,75,.3);display:grid;place-items:center;flex:none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg></div>
@@ -133,9 +136,9 @@ a{color:inherit;text-decoration:none}
               <div id="nowArtist" style="font-size:13px;color:#A9C1A5;margin-top:2px">Bruno Mars</div>
             </div>
             <div style="display:flex;align-items:center;gap:10px;flex:none">
-              <button class="ic" aria-label="Previous Track" style="width:40px;height:40px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 6h2v12H8zM20 6v12l-9-6z"></path></svg></button>
+              <button id="spPrev" class="ic" aria-label="Previous Track" style="width:40px;height:40px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 6h2v12H8zM20 6v12l-9-6z"></path></svg></button>
               <button id="playBtn" aria-label="Play Or Pause" style="width:50px;height:50px;border-radius:999px;border:0;cursor:pointer;background:#C9A24B;color:#10261A;display:grid;place-items:center"></button>
-              <button class="ic" aria-label="Next Track" style="width:40px;height:40px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 6h2v12h-2zM4 6l9 6-9 6z"></path></svg></button>
+              <button id="spNext" class="ic" aria-label="Next Track" style="width:40px;height:40px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 6h2v12h-2zM4 6l9 6-9 6z"></path></svg></button>
             </div>
           </div>
           <div style="height:5px;border-radius:3px;background:rgba(243,239,224,.18)"><div style="width:42%;height:5px;border-radius:3px;background:#7FC46B"></div></div>
@@ -445,10 +448,33 @@ window.FrogPhotos=function(urls){ if(!urls||!urls.length)return; photoUrls=urls;
 function showPhoto(i){ var img=$('hphoto'); if(!img||!photoUrls.length)return; photoIx=(i+photoUrls.length)%photoUrls.length; img.style.opacity='0'; setTimeout(function(){ img.src=photoUrls[photoIx]; img.style.opacity='1'; },300); }
 function startPhotos(){ if(photoTimer)clearInterval(photoTimer); if(photoUrls.length<2)return; photoTimer=setInterval(function(){ showPhoto(photoIx+1); },5000); }
 
+// ---- Spotify (token injected by native FrogSpotify) ----
+var SP=null, spTimer=null;
+window.FrogSpotify=function(token){ if(!token)return; SP=token; var c=$('spConnect'); if(c)c.style.display='none'; spotifyLoad(); };
+function spApi(path,method,body){ return fetch('https://api.spotify.com/v1'+path,{method:method||'GET',headers:{'Authorization':'Bearer '+SP,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined}); }
+function sp401(r){ if(r&&r.status===401&&B&&B.spotifyRefresh){try{B.spotifyRefresh();}catch(e){}} return r; }
+function spEsc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function spFmt(ms){ var s=Math.round((ms||0)/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2); }
+function spotifyLoad(){
+  spApi('/me/playlists?limit=3').then(function(r){sp401(r);return r.ok?r.json():null;}).then(function(d){ if(d&&d.items&&d.items.length)spSetPlaylists(d.items); }).catch(function(){});
+  spApi('/me/tracks?limit=5').then(function(r){return r.ok?r.json():null;}).then(function(d){ if(d&&d.items)spSetSongs(d.items.map(function(it){return it.track;})); }).catch(function(){});
+  spNow(); if(spTimer)clearInterval(spTimer); spTimer=setInterval(spNow,8000);
+}
+function spSetPlaylists(items){ var g=$('playlists'); g.innerHTML=''; items.slice(0,3).forEach(function(p){ var b=el('button',{'class':'pl','aria-label':'Play '+p.name},'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F3EFE0" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10M18 17l3-2v6"></path></svg><span style="font:700 12px \'Hanken Grotesk\';color:#F3EFE0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+spEsc(p.name)+'</span>'); b.onclick=function(){ spPlay({context_uri:p.uri}); }; g.appendChild(b); }); }
+function spSetSongs(tracks){ var g=$('songs'); g.innerHTML=''; tracks.slice(0,5).forEach(function(t){ if(!t)return; var art=(t.album&&t.album.images&&t.album.images.length)?t.album.images[t.album.images.length-1].url:''; var ah=art?'<span style="width:34px;height:34px;border-radius:8px;flex:none;background:center/cover url('+art+')"></span>':'<span style="width:34px;height:34px;border-radius:8px;background:#2a4030;flex:none"></span>'; var ar=(t.artists&&t.artists.length)?t.artists[0].name:''; var b=el('button',{'class':'song','aria-label':'Play '+t.name}, ah+'<span style="flex:1;min-width:0"><span style="display:block;font:700 14px \'Hanken Grotesk\';color:#F0ECDC;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+spEsc(t.name)+'</span><span style="display:block;font-size:12px;color:#A9C1A5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+spEsc(ar)+'</span></span><span style="font-size:12px;color:#8FA891;flex:none">'+spFmt(t.duration_ms)+'</span>'); b.onclick=function(){ spPlay({uris:[t.uri]}); }; g.appendChild(b); }); }
+function spNow(){ if(!SP)return; spApi('/me/player/currently-playing').then(function(r){ sp401(r); if(r.status===204)return null; return r.ok?r.json():null; }).then(function(d){ if(d&&d.item){ $('nowTitle').textContent=d.item.name; $('nowArtist').textContent=(d.item.artists||[]).map(function(a){return a.name;}).join(', '); var imgs=d.item.album&&d.item.album.images; var img=imgs&&(imgs[1]||imgs[0]); if(img){ var a=$('nowArt'); a.innerHTML=''; a.style.background='center/cover url('+img.url+')'; } state.play=!!d.is_playing; updatePlay(); } }).catch(function(){}); }
+function spEnsureDevice(cb){ spApi('/me/player/devices').then(function(r){return r.ok?r.json():null;}).then(function(d){ if(d&&d.devices&&d.devices.length){ var act=d.devices.filter(function(x){return x.is_active;}); if(act.length){cb();} else { spApi('/me/player','PUT',{device_ids:[d.devices[0].id],play:false}).then(function(){setTimeout(cb,700);}); } } else { toast('Open the Spotify app on the TV first'); } }).catch(function(){ cb(); }); }
+function spPlay(body){ spEnsureDevice(function(){ spApi('/me/player/play','PUT',body).then(function(r){ sp401(r); state.play=true; updatePlay(); }).catch(function(){}); }); }
+function spToggle(){ if(state.play){ spApi('/me/player/pause','PUT').then(sp401); state.play=false; } else { spApi('/me/player/play','PUT').then(sp401); state.play=true; } updatePlay(); }
+
 // ---- wire ----
 function boot(){
  buildPlaylists();buildSongs();buildApps();buildInputs();buildScenes();buildAmbient();updatePlay();
- $('playBtn').onclick=function(){state.play=!state.play;updatePlay();};
+ $('playBtn').onclick=function(){ if(SP){spToggle();} else {state.play=!state.play;updatePlay();} };
+ $('spConnect').onclick=function(){ if(B&&B.connectSpotify){try{B.connectSpotify();}catch(e){}} else toast('Connect Spotify from the TV'); };
+ var sprev=$('spPrev'), snext=$('spNext');
+ if(sprev)sprev.onclick=function(){ if(SP){spApi('/me/player/previous','POST').then(sp401);setTimeout(spNow,700);} };
+ if(snext)snext.onclick=function(){ if(SP){spApi('/me/player/next','POST').then(sp401);setTimeout(spNow,700);} };
  $('btnSettings').onclick=openSettings;
  $('btnCloseSettings').onclick=closeSettings;
  $('btnDone').onclick=closeSettings;

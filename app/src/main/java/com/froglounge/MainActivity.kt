@@ -1,11 +1,14 @@
 package com.froglounge
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
+import android.net.Uri
 import android.os.Bundle
 import android.webkit.JavascriptInterface
+import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -20,13 +23,16 @@ import java.io.StringWriter
 
 /**
  * The launcher is a full-screen WebView rendering the Frog Lounge dashboard
- * (assets/dashboard/index.html). A small JS bridge (FrogBridge) lets the page
- * launch installed apps and switch inputs. If anything crashes, the stack trace
- * is shown on screen so it can be photographed (there is no adb to the TV box).
+ * (assets/dashboard/index.html). FrogBridge lets the page launch apps, switch
+ * inputs, run the iCloud photo slideshow, and connect Spotify (PKCE auth, with
+ * the froglounge:// redirect caught here). Crashes are shown on screen so they
+ * can be photographed (no adb to the TV box).
  */
 class MainActivity : AppCompatActivity() {
 
     private var web: WebView? = null
+    private val prefs by lazy { getSharedPreferences("frog", Context.MODE_PRIVATE) }
+    private val dashboardUrl = "file:///android_asset/dashboard/index.html"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -55,17 +61,57 @@ class MainActivity : AppCompatActivity() {
             mediaPlaybackRequiresUserGesture = false
             cacheMode = WebSettings.LOAD_NO_CACHE
             allowFileAccess = true
+            userAgentString = userAgentString.replace("; wv", "")
         }
         w.isFocusableInTouchMode = true
         w.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
+                return handleUrl(request?.url?.toString())
+            }
+
+            @Deprecated("Deprecated in Java")
+            override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean {
+                return handleUrl(url)
+            }
+
             override fun onPageFinished(view: WebView?, url: String?) {
-                loadPhotos()
+                if (url != null && url.startsWith("file:")) {
+                    loadPhotos()
+                    loadSpotify()
+                }
             }
         }
         w.addJavascriptInterface(Bridge(), "FrogBridge")
         setContentView(w)
-        w.loadUrl("file:///android_asset/dashboard/index.html")
+        w.loadUrl(dashboardUrl)
         w.requestFocus()
+    }
+
+    /** Catch the Spotify PKCE redirect; let every other URL load normally. */
+    private fun handleUrl(url: String?): Boolean {
+        if (url == null) return false
+        if (!url.startsWith(Config.SPOTIFY_REDIRECT)) return false
+        val uri = Uri.parse(url)
+        val code = uri.getQueryParameter("code")
+        val verifier = prefs.getString("sp_verifier", null)
+        if (code != null && verifier != null) {
+            Thread {
+                val t = SpotifyAuth.exchange(code, verifier)
+                if (t != null) saveTokens(t)
+                runOnUiThread { web?.loadUrl(dashboardUrl) }
+            }.start()
+        } else {
+            runOnUiThread { web?.loadUrl(dashboardUrl) }
+        }
+        return true
+    }
+
+    private fun saveTokens(t: SpotifyAuth.Tokens) {
+        prefs.edit()
+            .putString("sp_access", t.access)
+            .putString("sp_refresh", t.refresh)
+            .putLong("sp_exp", t.expiresAt)
+            .apply()
     }
 
     private fun loadPhotos() {
@@ -81,10 +127,41 @@ class MainActivity : AppCompatActivity() {
         }.start()
     }
 
+    private fun loadSpotify() {
+        val access = prefs.getString("sp_access", null)
+        val refresh = prefs.getString("sp_refresh", null)
+        val exp = prefs.getLong("sp_exp", 0L)
+        if (access == null && refresh == null) return
+        Thread {
+            var token = access
+            if ((token == null || System.currentTimeMillis() > exp) && refresh != null) {
+                val t = SpotifyAuth.refresh(refresh)
+                if (t != null) { saveTokens(t); token = t.access }
+            }
+            val tk = token ?: return@Thread
+            runOnUiThread {
+                web?.evaluateJavascript("window.FrogSpotify && window.FrogSpotify('$tk');", null)
+            }
+        }.start()
+    }
+
     inner class Bridge {
         @JavascriptInterface
         fun launchApp(name: String, pkgsCsv: String) {
             runOnUiThread { tryLaunch(name, pkgsCsv) }
+        }
+
+        @JavascriptInterface
+        fun connectSpotify() {
+            val v = SpotifyAuth.makeVerifier()
+            prefs.edit().putString("sp_verifier", v).apply()
+            val url = SpotifyAuth.authorizeUrl(v)
+            runOnUiThread { web?.loadUrl(url) }
+        }
+
+        @JavascriptInterface
+        fun spotifyRefresh() {
+            loadSpotify()
         }
 
         @JavascriptInterface
@@ -116,7 +193,6 @@ class MainActivity : AppCompatActivity() {
                 try { startActivity(intent); return } catch (_: Exception) {}
             }
         }
-        // fallback: match an installed launchable app by label
         try {
             val main = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
             for (ri in pm.queryIntentActivities(main, 0)) {
