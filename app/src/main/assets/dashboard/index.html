@@ -290,7 +290,15 @@ a{color:inherit;text-decoration:none}
         </div>
         <div style="font-size:14px;color:#A9C1A5;margin-bottom:16px">Scene: Auto Follows The Time Of Day And Visalia Weather, Or Pick One To Keep.</div>
         <div id="sceneGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px"></div>
-        <div style="display:flex;justify-content:flex-end;margin-top:22px">
+        <div style="margin-top:18px;border-top:1px solid rgba(201,162,75,.2);padding-top:14px">
+          <div style="font:800 15px Nunito;color:#F6F2E4;margin-bottom:8px">Setup (one time)</div>
+          <div style="font-size:12px;color:#A9C1A5;margin-bottom:6px">iCloud Shared Album Link (Hannah's Photos)</div>
+          <input id="cfgAlbum" type="text" style="width:100%;padding:9px;border-radius:8px;border:1px solid rgba(201,162,75,.3);background:#0c1f16;color:#F3EFE0;font-size:13px" placeholder="https://www.icloud.com/sharedalbum/#...">
+          <div style="font-size:12px;color:#A9C1A5;margin:10px 0 6px">iCloud Public Calendar Link (webcal or .ics)</div>
+          <input id="cfgCal" type="text" style="width:100%;padding:9px;border-radius:8px;border:1px solid rgba(201,162,75,.3);background:#0c1f16;color:#F3EFE0;font-size:13px" placeholder="webcal://...icloud.com/...ics">
+          <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn" id="btnSaveCfg" style="background:#7FC46B;color:#10261A;border-color:#7FC46B;font-weight:800">Save Setup</button></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:18px">
           <button class="btn" id="btnDone" style="background:#C9A24B;color:#10261A;border-color:#C9A24B;font-weight:800;padding:11px 26px">Done</button>
         </div>
       </div>
@@ -437,10 +445,11 @@ function render(){
   cc.appendChild(el('div',{'style':'position:relative;border-radius:8px;display:grid;place-items:center;font:700 13px \'Hanken Grotesk\';background:'+(isT?GOLD:'rgba(255,255,255,.04)')+';color:'+(isT?'#10261A':'#E7E2D0')},
    d+'<span style="position:absolute;bottom:4px;width:4px;height:4px;border-radius:999px;background:'+(ev?FROG:'transparent')+'"></span>'));}
  $('todayWd').textContent=days[now.getDay()];$('todayNum').textContent=today;
- var te=$('todayEvents');te.innerHTML='';
- [['Petco','12:30 \u2013 9:00 PM']].forEach(function(e){te.appendChild(el('div',{'style':'display:flex;align-items:center;gap:9px'},
-  '<span style="width:6px;height:6px;border-radius:999px;background:#8FD17C;flex:none"></span><span style="font:600 14px \'Hanken Grotesk\';color:#EFEADA">'+e[0]+'</span><span style="width:1px;height:13px;background:rgba(201,162,75,.5);flex:none"></span><span style="font:600 13px \'Hanken Grotesk\';color:#A9C1A5">'+e[1]+'</span>'));});
+ renderAgenda();
 }
+var agendaItems=[['Petco','12:30 \u2013 9:00 PM']];
+window.FrogAgenda=function(events){ if(events&&events.length){ agendaItems=events.map(function(e){return [e.name,e.time];}); } renderAgenda(); };
+function renderAgenda(){ var te=$('todayEvents'); if(!te)return; te.innerHTML=''; agendaItems.slice(0,4).forEach(function(e){ te.appendChild(el('div',{'style':'display:flex;align-items:center;gap:9px'}, '<span style="width:6px;height:6px;border-radius:999px;background:#8FD17C;flex:none"></span><span style="font:600 14px \'Hanken Grotesk\';color:#EFEADA">'+spEsc(e[0])+'</span><span style="width:1px;height:13px;background:rgba(201,162,75,.5);flex:none"></span><span style="font:600 13px \'Hanken Grotesk\';color:#A9C1A5">'+spEsc(e[1])+'</span>')); }); }
 
 // ---- Hannah's Photos slideshow (filled by native FrogPhotos) ----
 var photoUrls=[], photoIx=0, photoTimer=null;
@@ -478,6 +487,7 @@ function boot(){
  $('btnSettings').onclick=openSettings;
  $('btnCloseSettings').onclick=closeSettings;
  $('btnDone').onclick=closeSettings;
+ var scfg=$('btnSaveCfg'); if(scfg)scfg.onclick=function(){ if(B&&B.saveConfig){try{B.saveConfig($('cfgAlbum').value||'',$('cfgCal').value||'');}catch(e){}} else toast('Save from the TV'); };
  $('btnRoku').onclick=function(){toast('Returning To Roku Home\u2026');if(B&&B.backToRoku){try{B.backToRoku();}catch(e){}}};
  var pv=document.querySelector('[aria-label="Previous Photo"]'), nx=document.querySelector('[aria-label="Next Photo"]');
  if(pv)pv.onclick=function(){showPhoto(photoIx-1);startPhotos();};
@@ -489,8 +499,8 @@ function boot(){
 }
 
 // ---- D-pad / remote navigation ----
-function focusables(){var r=($('settings').style.display!=='none')?$('settings'):document;return [].slice.call(r.querySelectorAll('button,[tabindex]')).filter(function(e){return e.offsetParent!==null&&!e.disabled;});}
-function openSettings(){$('settings').style.display='flex';setTimeout(function(){var f=$('sceneGrid').querySelector('button');if(f)f.focus();},60);}
+function focusables(){var r=($('settings').style.display!=='none')?$('settings'):document;return [].slice.call(r.querySelectorAll('button,input,[tabindex]')).filter(function(e){return e.offsetParent!==null&&!e.disabled;});}
+function openSettings(){$('settings').style.display='flex'; try{ if(B&&B.getConfig){var cfg=JSON.parse(B.getConfig()); if($('cfgAlbum'))$('cfgAlbum').value=cfg.album||''; if($('cfgCal'))$('cfgCal').value=cfg.cal||''; } }catch(e){} setTimeout(function(){var f=$('sceneGrid').querySelector('button');if(f)f.focus();},60);}
 function closeSettings(){$('settings').style.display='none';var b=$('btnSettings');if(b)b.focus();}
 window.FrogBack=function(){ if($('settings').style.display!=='none'){closeSettings();return true;} return false; };
 function setupDpad(){

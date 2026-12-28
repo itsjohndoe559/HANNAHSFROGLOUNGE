@@ -78,6 +78,7 @@ class MainActivity : AppCompatActivity() {
                 if (url != null && url.startsWith("file:")) {
                     loadPhotos()
                     loadSpotify()
+                    loadCalendar()
                 }
             }
         }
@@ -114,8 +115,14 @@ class MainActivity : AppCompatActivity() {
             .apply()
     }
 
+    private fun albumToken(): String {
+        val saved = (prefs.getString("album_link", "") ?: "").trim()
+        val fromSaved = if (saved.contains("#")) saved.substringAfterLast("#").trim() else saved
+        return if (fromSaved.isNotBlank()) fromSaved else Config.ICLOUD_ALBUM_TOKEN
+    }
+
     private fun loadPhotos() {
-        val token = Config.ICLOUD_ALBUM_TOKEN
+        val token = albumToken()
         if (token.isBlank()) return
         Thread {
             val urls = PhotoFetcher.fetchUrls(token)
@@ -123,6 +130,17 @@ class MainActivity : AppCompatActivity() {
             val arr = JSONArray(urls).toString()
             runOnUiThread {
                 web?.evaluateJavascript("window.FrogPhotos && window.FrogPhotos($arr);", null)
+            }
+        }.start()
+    }
+
+    private fun loadCalendar() {
+        val link = (prefs.getString("cal_link", "") ?: "").trim()
+        if (link.isBlank()) return
+        Thread {
+            val json = CalendarFetcher.fetchTodayJson(link)
+            runOnUiThread {
+                web?.evaluateJavascript("window.FrogAgenda && window.FrogAgenda($json);", null)
             }
         }.start()
     }
@@ -162,6 +180,23 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun spotifyRefresh() {
             loadSpotify()
+        }
+
+        @JavascriptInterface
+        fun saveConfig(album: String, cal: String) {
+            prefs.edit().putString("album_link", album.trim()).putString("cal_link", cal.trim()).apply()
+            runOnUiThread {
+                toast("Saved")
+                loadPhotos()
+                loadCalendar()
+            }
+        }
+
+        @JavascriptInterface
+        fun getConfig(): String {
+            val a = prefs.getString("album_link", "") ?: ""
+            val c = prefs.getString("cal_link", "") ?: ""
+            return org.json.JSONObject().put("album", a).put("cal", c).toString()
         }
 
         @JavascriptInterface
