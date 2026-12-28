@@ -9,6 +9,8 @@
         android:name="android.hardware.touchscreen"
         android:required="false" />
 
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Needed so the launcher can see and query installed apps to show on the home screen -->
     <uses-permission
         android:name="android.permission.QUERY_ALL_PACKAGES"
