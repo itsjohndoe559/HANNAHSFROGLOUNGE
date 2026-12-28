@@ -166,12 +166,18 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun hdmi(n: Int) {
-            runOnUiThread { toast("HDMI $n switching turns on with the Roku setup") }
+            Thread {
+                val ok = RokuControl.key("InputHDMI$n")
+                runOnUiThread { toast(if (ok) "Switched to HDMI $n" else "Couldn't reach the Roku on this wifi") }
+            }.start()
         }
 
         @JavascriptInterface
         fun backToRoku() {
-            runOnUiThread { toast("Back To Roku turns on with the Roku setup") }
+            Thread {
+                val ok = RokuControl.key("Home")
+                runOnUiThread { toast(if (ok) "Back to Roku home" else "Couldn't reach the Roku on this wifi") }
+            }.start()
         }
 
         @JavascriptInterface

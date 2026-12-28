@@ -23,6 +23,7 @@
         android:banner="@drawable/ic_frog"
         android:label="@string/app_name"
         android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
         android:theme="@style/Theme.FrogLounge"
         tools:targetApi="23">
 
