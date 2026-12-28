@@ -57,7 +57,8 @@ object PhotoFetcher {
             val chosen = LinkedHashMap<String, String>() // guid -> checksum (largest derivative)
             for (i in 0 until photos.length()) {
                 val p = photos.getJSONObject(i)
-                val guid = p.optString("photoGuid").ifBlank { continue }
+                val guid = p.optString("photoGuid")
+                if (guid.isBlank()) continue
                 val derivs = p.optJSONObject("derivatives") ?: continue
                 var bestChecksum: String? = null
                 var bestSize = -1L
