@@ -9,7 +9,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="26dp">
+        android:padding="34dp">
 
         <!-- MAIN ROW -->
         <LinearLayout
@@ -42,7 +42,7 @@
                         android:orientation="vertical">
                         <TextView android:id="@+id/clock"
                             android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:textColor="@color/cream" android:textSize="40sp" android:textStyle="bold" />
+                            android:textColor="@color/cream" android:textSize="34sp" android:textStyle="bold" />
                         <TextView android:id="@+id/dateLine"
                             android:layout_width="wrap_content" android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
@@ -71,7 +71,7 @@
                     android:layout_marginTop="12dp" android:layout_marginStart="4dp">
                     <TextView android:id="@+id/greeting"
                         android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:textColor="@color/cream" android:textSize="30sp" android:textStyle="bold" />
+                        android:textColor="@color/cream" android:textSize="26sp" android:textStyle="bold" />
                     <ImageView
                         android:layout_width="26dp" android:layout_height="26dp"
                         android:layout_marginStart="8dp" android:layout_marginBottom="4dp"
@@ -145,7 +145,7 @@
                                     android:textColor="@color/gold" android:textSize="14sp" android:textStyle="bold" />
                                 <TextView android:id="@+id/todayNum"
                                     android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                    android:textColor="@color/cream" android:textSize="36sp" android:textStyle="bold" />
+                                    android:textColor="@color/cream" android:textSize="28sp" android:textStyle="bold" />
                                 <LinearLayout android:id="@+id/agendaContainer"
                                     android:layout_width="match_parent" android:layout_height="wrap_content"
                                     android:orientation="vertical" android:layout_marginTop="8dp" />

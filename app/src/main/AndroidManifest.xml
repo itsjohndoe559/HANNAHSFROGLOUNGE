@@ -15,6 +15,7 @@
         tools:ignore="QueryAllPackagesPermission" />
 
     <application
+        android:name=".FrogApp"
         android:allowBackup="true"
         android:icon="@drawable/ic_frog"
         android:banner="@drawable/ic_frog"
