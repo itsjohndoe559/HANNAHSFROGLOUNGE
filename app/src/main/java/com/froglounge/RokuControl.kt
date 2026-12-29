@@ -17,6 +17,11 @@ object RokuControl {
 
     @Volatile private var base: String? = null // e.g. http://192.168.1.50:8060
 
+    /** Pin the Roku's IP (from config/Setup) so we skip SSDP discovery. */
+    fun setBase(ip: String?) {
+        if (!ip.isNullOrBlank()) base = "http://" + ip.trim() + ":8060"
+    }
+
     fun discover(): String? {
         base?.let { return it }
         return try {

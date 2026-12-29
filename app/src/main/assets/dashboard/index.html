@@ -143,12 +143,6 @@ a{color:inherit;text-decoration:none}
           <div style="height:5px;border-radius:3px;background:rgba(243,239,224,.18)"><div style="width:42%;height:5px;border-radius:3px;background:#7FC46B"></div></div>
           <div id="playlists" style="display:flex;gap:9px"></div>
           <div id="songs" style="flex:1;overflow:hidden;display:flex;flex-direction:column;gap:2px;border-top:1px solid rgba(201,162,75,.16);padding-top:6px;min-height:0"></div>
-          <div style="display:flex;align-items:center;gap:13px;border-top:1px solid rgba(201,162,75,.16);padding-top:9px;flex:none">
-            <button id="spShuffle" class="ic" aria-label="Shuffle" style="width:34px;height:34px;border:0;background:transparent;color:#7FC46B"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20 21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg></button>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9C1A5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg>
-            <div id="spVol" style="flex:1;height:5px;border-radius:3px;background:rgba(243,239,224,.18);position:relative;cursor:pointer" tabindex="0"><div id="spVolFill" style="width:68%;height:5px;border-radius:3px;background:#7FC46B"></div><div id="spVolKnob" style="position:absolute;left:68%;top:50%;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:999px;background:#F3EFE0"></div></div>
-            <button id="spQueue" class="ic" aria-label="Queue" style="width:34px;height:34px;border:0;background:transparent;color:#A9C1A5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h12M3 12h12M3 18h8"></path><path d="M17 14l4 4-4 4"></path></svg></button>
-          </div>
         </div>
       </div>
 
@@ -207,7 +201,7 @@ a{color:inherit;text-decoration:none}
         <!-- bottom row -->
         <div style="flex:1;display:flex;gap:14px;min-height:0">
           <div class="card" id="photoCard" style="flex:3;padding:0;overflow:hidden;position:relative;min-height:0;background:linear-gradient(150deg,#1d4430,#0e2619)">
-            <img id="hphoto" src="photos/couple.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%;transition:opacity .35s ease">
+            <img id="hphoto" src="photos/couple.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%;transition:opacity .5s ease">
             <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.5));pointer-events:none"></div>
             <div style="position:absolute;right:16px;bottom:16px;font:800 22px Nunito;color:#F7F3E6;pointer-events:none;text-align:right">Hannah&rsquo;s Photos</div>
             <button class="ic" aria-label="Previous Photo" style="position:absolute;right:60px;top:14px;width:38px;height:38px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
@@ -295,6 +289,8 @@ a{color:inherit;text-decoration:none}
           <input id="cfgAlbum" type="text" style="width:100%;padding:9px;border-radius:8px;border:1px solid rgba(201,162,75,.3);background:#0c1f16;color:#F3EFE0;font-size:13px" placeholder="https://www.icloud.com/sharedalbum/#...">
           <div style="font-size:12px;color:#A9C1A5;margin:10px 0 6px">iCloud Public Calendar Link (webcal or .ics)</div>
           <input id="cfgCal" type="text" style="width:100%;padding:9px;border-radius:8px;border:1px solid rgba(201,162,75,.3);background:#0c1f16;color:#F3EFE0;font-size:13px" placeholder="webcal://...icloud.com/...ics">
+          <div style="font-size:12px;color:#A9C1A5;margin:10px 0 6px">Roku TV IP Address (for HDMI + Back To Roku)</div>
+          <input id="cfgRoku" type="text" style="width:100%;padding:9px;border-radius:8px;border:1px solid rgba(201,162,75,.3);background:#0c1f16;color:#F3EFE0;font-size:13px" placeholder="192.168.1.50">
           <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn" id="btnSaveCfg" style="background:#7FC46B;color:#10261A;border-color:#7FC46B;font-weight:800">Save Setup</button></div>
         </div>
         <div style="display:flex;justify-content:flex-end;margin-top:18px">
@@ -446,38 +442,40 @@ function render(){
  $('todayWd').textContent=days[now.getDay()];$('todayNum').textContent=today;
  renderAgenda();
 }
-var agendaItems=[['Petco','12:30 \u2013 9:00 PM']];
-window.FrogAgenda=function(events){ if(events&&events.length){ agendaItems=events.map(function(e){return [e.name,e.time];}); } renderAgenda(); };
-function renderAgenda(){ var te=$('todayEvents'); if(!te)return; te.innerHTML=''; agendaItems.slice(0,4).forEach(function(e){ te.appendChild(el('div',{'style':'display:flex;align-items:center;gap:9px'}, '<span style="width:6px;height:6px;border-radius:999px;background:#8FD17C;flex:none"></span><span style="font:600 14px \'Hanken Grotesk\';color:#EFEADA">'+spEsc(e[0])+'</span><span style="width:1px;height:13px;background:rgba(201,162,75,.5);flex:none"></span><span style="font:600 13px \'Hanken Grotesk\';color:#A9C1A5">'+spEsc(e[1])+'</span>')); }); }
+var agendaItems=[];
+window.FrogAgenda=function(events){ agendaItems=(events&&events.length)?events.map(function(e){return [e.name,e.time];}):[]; renderAgenda(); };
+function renderAgenda(){ var te=$('todayEvents'); if(!te)return; te.innerHTML=''; if(!agendaItems.length){ te.appendChild(el('div',{'style':'font:italic 500 13px \'Hanken Grotesk\';color:#6f8a74'},'No events today')); return; } agendaItems.slice(0,4).forEach(function(e){ te.appendChild(el('div',{'style':'display:flex;align-items:center;gap:9px'}, '<span style="width:6px;height:6px;border-radius:999px;background:#8FD17C;flex:none"></span><span style="font:600 14px \'Hanken Grotesk\';color:#EFEADA">'+spEsc(e[0])+'</span><span style="width:1px;height:13px;background:rgba(201,162,75,.5);flex:none"></span><span style="font:600 13px \'Hanken Grotesk\';color:#A9C1A5">'+spEsc(e[1])+'</span>')); }); }
 
 // ---- Hannah's Photos slideshow (filled by native FrogPhotos) ----
 var photoUrls=[], photoIx=0, photoTimer=null;
 window.FrogPhotos=function(urls){ if(!urls||!urls.length)return; photoUrls=urls; photoIx=0; showPhoto(0); startPhotos(); };
-function showPhoto(i){ var img=$('hphoto'); if(!img||!photoUrls.length)return; photoIx=(i+photoUrls.length)%photoUrls.length; img.style.opacity='0'; setTimeout(function(){ img.src=photoUrls[photoIx]; img.style.opacity='1'; },300); }
-function startPhotos(){ if(photoTimer)clearInterval(photoTimer); if(photoUrls.length<2)return; photoTimer=setInterval(function(){ showPhoto(photoIx+1); },5000); }
+function showPhoto(i){ var img=$('hphoto'); if(!img||!photoUrls.length)return; photoIx=(i+photoUrls.length)%photoUrls.length; var url=photoUrls[photoIx]; var pre=new Image(); pre.onload=function(){ img.style.opacity='0'; setTimeout(function(){ img.src=url; img.style.opacity='1'; },500); }; pre.onerror=function(){ img.src=url; }; pre.src=url; }
+function startPhotos(){ if(photoTimer)clearInterval(photoTimer); if(photoUrls.length<2)return; photoTimer=setInterval(function(){ showPhoto(photoIx+1); },7000); }
 
 // ---- Spotify (token injected by native FrogSpotify) ----
-var SP=null, spTimer=null;
+var SP=null, spDev=null, spTimer=null;
 window.FrogSpotify=function(token){ if(!token)return; SP=token; var c=$('spConnect'); if(c)c.style.display='none'; spotifyLoad(); };
 function spApi(path,method,body){ return fetch('https://api.spotify.com/v1'+path,{method:method||'GET',headers:{'Authorization':'Bearer '+SP,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined}); }
 function sp401(r){ if(r&&r.status===401&&B&&B.spotifyRefresh){try{B.spotifyRefresh();}catch(e){}} return r; }
 function spEsc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 function spFmt(ms){ var s=Math.round((ms||0)/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2); }
 function spotifyLoad(){
-  spApi('/me/playlists?limit=3').then(function(r){sp401(r);if(!r.ok){toast('Playlists error '+r.status);return null;}return r.json();}).then(function(d){ if(d&&d.items)spSetPlaylists(d.items); }).catch(function(){toast('Playlists failed (network)');});
-  spApi('/me/tracks?limit=5').then(function(r){if(!r.ok){toast('Songs error '+r.status);return null;}return r.json();}).then(function(d){ if(d&&d.items)spSetSongs(d.items.map(function(it){return it.track;})); }).catch(function(){toast('Songs failed (network)');});
-  spNow(); if(spTimer)clearInterval(spTimer); spTimer=setInterval(spNow,8000);
+  spApi('/me/player/devices').then(function(r){return r.ok?r.json():null;}).then(function(d){
+    if(d&&d.devices&&d.devices.length){ var devs=d.devices; var tv=devs.filter(function(x){return x.type==='TV';}); var free=devs.filter(function(x){return !x.is_restricted;}); spDev=tv[0]||free[0]||devs[0]; if(spDev){ spApi('/me/player','PUT',{device_ids:[spDev.id]}); } }
+    spLoadLists();
+  }).catch(function(){ spLoadLists(); });
+}
+function spLoadLists(){
+  spApi('/me/playlists?limit=3').then(function(r){sp401(r);return r.ok?r.json():null;}).then(function(d){ if(d&&d.items)spSetPlaylists(d.items); }).catch(function(){});
+  spApi('/me/tracks?limit=5').then(function(r){return r.ok?r.json():null;}).then(function(d){ if(d&&d.items)spSetSongs(d.items.map(function(it){return it.track;})); }).catch(function(){});
+  spNow(); if(spTimer)clearInterval(spTimer); spTimer=setInterval(spNow,6000);
 }
 function spSetPlaylists(items){ var g=$('playlists'); g.innerHTML=''; var tiles=['#5B3A8C','#2C6E7A','#3E6E3A']; items.slice(0,3).forEach(function(p,i){ if(!p)return; var b=el('button',{'class':'pl','aria-label':'Play '+p.name},'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F3EFE0" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10M18 17l3-2v6"></path></svg><span style="font:700 12px \'Hanken Grotesk\';color:#F3EFE0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+spEsc(p.name)+'</span>'); b.style.background=tiles[i%3]; b.onclick=function(){ spPlay({context_uri:p.uri}); }; g.appendChild(b); }); }
 function spSetSongs(tracks){ var g=$('songs'); g.innerHTML=''; tracks.slice(0,5).forEach(function(t){ if(!t)return; var art=(t.album&&t.album.images&&t.album.images.length)?t.album.images[t.album.images.length-1].url:''; var ah=art?'<span style="width:34px;height:34px;border-radius:8px;flex:none;background:center/cover url('+art+')"></span>':'<span style="width:34px;height:34px;border-radius:8px;background:#2a4030;flex:none"></span>'; var ar=(t.artists&&t.artists.length)?t.artists[0].name:''; var b=el('button',{'class':'song','aria-label':'Play '+t.name}, ah+'<span style="flex:1;min-width:0"><span style="display:block;font:700 14px \'Hanken Grotesk\';color:#F0ECDC;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+spEsc(t.name)+'</span><span style="display:block;font-size:12px;color:#A9C1A5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+spEsc(ar)+'</span></span><span style="font-size:12px;color:#8FA891;flex:none">'+spFmt(t.duration_ms)+'</span>'); b.onclick=function(){ spPlay({uris:[t.uri]}); }; g.appendChild(b); }); }
 function spNow(){ if(!SP)return; spApi('/me/player/currently-playing').then(function(r){ sp401(r); if(r.status===204)return null; return r.ok?r.json():null; }).then(function(d){ if(d&&d.item){ $('nowTitle').textContent=d.item.name; $('nowArtist').textContent=(d.item.artists||[]).map(function(a){return a.name;}).join(', '); var imgs=d.item.album&&d.item.album.images; var img=imgs&&(imgs[1]||imgs[0]); if(img){ var a=$('nowArt'); a.innerHTML=''; a.style.background='center/cover url('+img.url+')'; } state.play=!!d.is_playing; updatePlay(); } }).catch(function(){}); }
-function spCmd(method,path,body,retried){ spApi(path,method,body).then(function(r){ sp401(r); if((r.status===404||r.status===403)&&!retried){ spApi('/me/player/devices').then(function(x){return x.ok?x.json():null;}).then(function(d){ if(d&&d.devices&&d.devices.length){ spApi('/me/player','PUT',{device_ids:[d.devices[0].id],play:true}).then(function(){ setTimeout(function(){ spCmd(method,path,body,true); },900); }); } else { toast('Open the Spotify app on the TV'); } }); } else if(!r.ok&&r.status!==204){ toast('Spotify '+r.status); } setTimeout(spNow,700); }).catch(function(){}); }
+function spCmd(method,path,body){ var sep=path.indexOf('?')>=0?'&':'?'; var p=path+(spDev?(sep+'device_id='+spDev.id):''); spApi(p,method,body).then(function(r){ sp401(r); if(!r.ok&&r.status!==204){ toast('Spotify '+r.status); } setTimeout(spNow,600); }).catch(function(){}); }
 function spPlay(body){ state.play=true; updatePlay(); spCmd('PUT','/me/player/play',body); }
 function spToggle(){ if(state.play){ state.play=false; updatePlay(); spCmd('PUT','/me/player/pause'); } else { state.play=true; updatePlay(); spCmd('PUT','/me/player/play'); } }
-var spShuf=false;
-function spShuffle(){ spShuf=!spShuf; spCmd('PUT','/me/player/shuffle?state='+spShuf); toast(spShuf?'Shuffle On':'Shuffle Off'); }
-function spSetVolume(pct){ pct=Math.max(0,Math.min(100,Math.round(pct))); var f=$('spVolFill'); if(f)f.style.width=pct+'%'; var k=$('spVolKnob'); if(k)k.style.left=pct+'%'; spCmd('PUT','/me/player/volume?volume_percent='+pct); }
-function spShowQueue(){ spApi('/me/player/queue').then(function(r){return r.ok?r.json():null;}).then(function(d){ if(d&&d.queue&&d.queue.length){ spSetSongs(d.queue.slice(0,5)); toast('Up Next'); } else { toast('Nothing queued'); } }).catch(function(){}); }
 
 // ---- wire ----
 function boot(){
@@ -487,13 +485,10 @@ function boot(){
  var sprev=$('spPrev'), snext=$('spNext');
  if(sprev)sprev.onclick=function(){ if(SP)spCmd('POST','/me/player/previous'); };
  if(snext)snext.onclick=function(){ if(SP)spCmd('POST','/me/player/next'); };
- var sshuf=$('spShuffle'); if(sshuf)sshuf.onclick=function(){ if(SP)spShuffle(); };
- var squeue=$('spQueue'); if(squeue)squeue.onclick=function(){ if(SP)spShowQueue(); };
- var svol=$('spVol'); if(svol)svol.onclick=function(ev){ if(!SP)return; var r=svol.getBoundingClientRect(); spSetVolume((ev.clientX-r.left)/r.width*100); };
  $('btnSettings').onclick=openSettings;
  $('btnCloseSettings').onclick=closeSettings;
  $('btnDone').onclick=closeSettings;
- var scfg=$('btnSaveCfg'); if(scfg)scfg.onclick=function(){ if(B&&B.saveConfig){try{B.saveConfig($('cfgAlbum').value||'',$('cfgCal').value||'');}catch(e){}} else toast('Save from the TV'); };
+ var scfg=$('btnSaveCfg'); if(scfg)scfg.onclick=function(){ if(B&&B.saveConfig){try{B.saveConfig($('cfgAlbum').value||'',$('cfgCal').value||'',$('cfgRoku').value||'');}catch(e){}} else toast('Save from the TV'); };
  $('btnRoku').onclick=function(){toast('Returning To Roku Home\u2026');if(B&&B.backToRoku){try{B.backToRoku();}catch(e){}}};
  var pv=document.querySelector('[aria-label="Previous Photo"]'), nx=document.querySelector('[aria-label="Next Photo"]');
  if(pv)pv.onclick=function(){showPhoto(photoIx-1);startPhotos();};
@@ -506,7 +501,7 @@ function boot(){
 
 // ---- D-pad / remote navigation ----
 function focusables(){var r=($('settings').style.display!=='none')?$('settings'):document;return [].slice.call(r.querySelectorAll('button,input,[tabindex]')).filter(function(e){return e.offsetParent!==null&&!e.disabled;});}
-function openSettings(){$('settings').style.display='flex'; try{ if(B&&B.getConfig){var cfg=JSON.parse(B.getConfig()); if($('cfgAlbum'))$('cfgAlbum').value=cfg.album||''; if($('cfgCal'))$('cfgCal').value=cfg.cal||''; } }catch(e){} setTimeout(function(){var f=$('sceneGrid').querySelector('button');if(f)f.focus();},60);}
+function openSettings(){$('settings').style.display='flex'; try{ if(B&&B.getConfig){var cfg=JSON.parse(B.getConfig()); if($('cfgAlbum'))$('cfgAlbum').value=cfg.album||''; if($('cfgCal'))$('cfgCal').value=cfg.cal||''; if($('cfgRoku'))$('cfgRoku').value=cfg.roku||''; } }catch(e){} setTimeout(function(){var f=$('sceneGrid').querySelector('button');if(f)f.focus();},60);}
 function closeSettings(){$('settings').style.display='none';var b=$('btnSettings');if(b)b.focus();}
 window.FrogBack=function(){ if($('settings').style.display!=='none'){closeSettings();return true;} return false; };
 function setupDpad(){

@@ -54,6 +54,7 @@ class MainActivity : AppCompatActivity() {
     private fun setupWeb() {
         val w = WebView(this)
         web = w
+        RokuControl.setBase((prefs.getString("roku_ip", "") ?: "").ifBlank { Config.ROKU_IP })
         w.setBackgroundColor(Color.parseColor("#06130d"))
         w.settings.apply {
             javaScriptEnabled = true
@@ -117,8 +118,8 @@ class MainActivity : AppCompatActivity() {
 
     private fun albumToken(): String {
         val saved = (prefs.getString("album_link", "") ?: "").trim()
-        val fromSaved = if (saved.contains("#")) saved.substringAfterLast("#").trim() else saved
-        return if (fromSaved.isNotBlank()) fromSaved else Config.ICLOUD_ALBUM_TOKEN
+        val raw = if (saved.isNotBlank()) saved else Config.ICLOUD_ALBUM_TOKEN.trim()
+        return if (raw.contains("#")) raw.substringAfterLast("#").trim() else raw
     }
 
     private fun loadPhotos() {
@@ -135,7 +136,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun loadCalendar() {
-        val link = (prefs.getString("cal_link", "") ?: "").trim()
+        val link = (prefs.getString("cal_link", "") ?: "").trim().ifBlank { Config.CALENDAR_URL.trim() }
         if (link.isBlank()) return
         Thread {
             val json = CalendarFetcher.fetchTodayJson(link)
@@ -183,8 +184,13 @@ class MainActivity : AppCompatActivity() {
         }
 
         @JavascriptInterface
-        fun saveConfig(album: String, cal: String) {
-            prefs.edit().putString("album_link", album.trim()).putString("cal_link", cal.trim()).apply()
+        fun saveConfig(album: String, cal: String, roku: String) {
+            prefs.edit()
+                .putString("album_link", album.trim())
+                .putString("cal_link", cal.trim())
+                .putString("roku_ip", roku.trim())
+                .apply()
+            RokuControl.setBase(roku.trim().ifBlank { Config.ROKU_IP })
             runOnUiThread {
                 toast("Saved")
                 loadPhotos()
@@ -196,7 +202,8 @@ class MainActivity : AppCompatActivity() {
         fun getConfig(): String {
             val a = prefs.getString("album_link", "") ?: ""
             val c = prefs.getString("cal_link", "") ?: ""
-            return org.json.JSONObject().put("album", a).put("cal", c).toString()
+            val r = prefs.getString("roku_ip", "") ?: ""
+            return org.json.JSONObject().put("album", a).put("cal", c).put("roku", r).toString()
         }
 
         @JavascriptInterface

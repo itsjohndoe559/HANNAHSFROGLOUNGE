@@ -29,6 +29,8 @@ jobs:
       - name: Build debug APK
         env:
           ICLOUD_ALBUM_TOKEN: ${{ secrets.ICLOUD_ALBUM_TOKEN }}
+          ICLOUD_CALENDAR_URL: ${{ secrets.ICLOUD_CALENDAR_URL }}
+          ROKU_IP: ${{ secrets.ROKU_IP }}
         run: ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Stage APK

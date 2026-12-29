@@ -12,6 +12,8 @@ package com.froglounge
  */
 object Config {
     val ICLOUD_ALBUM_TOKEN: String get() = BuildConfig.ICLOUD_TOKEN
+    val CALENDAR_URL: String get() = BuildConfig.CALENDAR_URL
+    val ROKU_IP: String get() = BuildConfig.ROKU_IP
 
     const val SPOTIFY_CLIENT_ID = "2f2ad5a046f143a99acf7470471e5e39"
     const val SPOTIFY_REDIRECT = "froglounge://callback"

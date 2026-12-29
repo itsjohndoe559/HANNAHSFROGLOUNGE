@@ -14,11 +14,9 @@ android {
         versionCode = 1
         versionName = "0.1.0"
         // iCloud Shared Album token comes from a CI secret, never committed.
-        buildConfigField(
-            "String",
-            "ICLOUD_TOKEN",
-            "\"${System.getenv("ICLOUD_ALBUM_TOKEN") ?: ""}\""
-        )
+        buildConfigField("String", "ICLOUD_TOKEN", "\"${System.getenv("ICLOUD_ALBUM_TOKEN") ?: ""}\"")
+        buildConfigField("String", "CALENDAR_URL", "\"${System.getenv("ICLOUD_CALENDAR_URL") ?: ""}\"")
+        buildConfigField("String", "ROKU_IP", "\"${System.getenv("ROKU_IP") ?: ""}\"")
     }
 
     buildTypes {
